@@ -1,0 +1,28 @@
+{
+  "name": "assesment",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test:e2e": "TEST_ENV=all playwright test",
+    "test:ui": "TEST_ENV=ui playwright test tests/ui",
+    "test:api": "TEST_ENV=api playwright test tests/api",
+    "test:api:standalone": "node --test --import tsx tests/api/users.standalone.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "supertest": "^7.2.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "@types/supertest": "^7.2.0",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

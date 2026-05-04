@@ -1,0 +1,22 @@
+[
+  {
+    "cardIndex": 0,
+    "title": "Optimize Your Portfolio",
+    "expectedText": "Transform portfolio strategy to maximize probability of success and net present value, mitigate large risks, and shift focus from data wrangling to decisive action."
+  },
+  {
+    "cardIndex": 1,
+    "title": "Accelerate Study Design",
+    "expectedText": "Slash protocol development from months to days, reducing costly and time-consuming amendments and enabling rapid scenario modeling across key design variables – including 97% costing accuracy – while powering downstream automation."
+  },
+  {
+    "cardIndex": 2,
+    "title": "Streamline Study Start Up",
+    "expectedText": "Launch studies faster with seamless eConsent, GenAI-powered workflows, and single sign on to simplify site operations and reduce startup friction."
+  },
+  {
+    "cardIndex": 3,
+    "title": "Enhance Trial Execution",
+    "expectedText": "Enable 25–40% of site visits from home with seamless eCOA and connected device integration, accelerate enrollment by as much as 30%, and reduce dropouts by up to 60% with a unified, digital trial experience."
+  }
+]
