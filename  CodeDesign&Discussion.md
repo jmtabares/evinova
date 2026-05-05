@@ -9,6 +9,15 @@ Every test calls the factory; nobody duplicates Faker logic inline. When the dat
 
 Seed for reproducibility. Mock/Fake data generators generate random data by default, so if a test fails in CI, it is not easy to reproduce locally, since the data that caused the failure is gone. The fix is to log the seed or the test data on every run and reuse it when needed
 
+> **Note**
+>A note about dynamic data. Dynamic data is not always the right choice. A core testing principle is controlled environment: the same test, executed repeatedly, should always produce the same result. Random data works against that.
+
+>When, for example, generating a random email and asserting that the API returns it, the assertion becomes programmatic, asserting against the variable rather than a known expected value. That's fine for uniqueness checks, but it shifts the test away from verifying a specific behavior and toward verifying that the system echoes back whatever you sent. In that scenario, you're not really testing the data; you're testing the round-trip.
+
+>For scenarios where the exact value matters — validation rules, formatting, boundary conditions, business logic, static controlled data is the better choice. knowing exactly what goes in and exactly what should come out. The test is deterministic, readable, and easy to debug when it fails.
+
+>Practical Rule: use dynamic data for uniqueness and collision avoidance, use static controlled data for anything where the specific value drives the assertion.
+
 ## Playwright handles multiple browsers out of the box; everything is in the config:
 
 ````ts
