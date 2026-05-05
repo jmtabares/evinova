@@ -1,4 +1,13 @@
- # Code Design & Discussion
+# Code Design & Discussion
+
+## Refactoring
+
+Don’t hardcode anything the tests need; create it fresh per run. This prevents conflicts during parallel execution and reduces the maintenance required to keep static data aligned as validation rules evolve.
+
+***Centralize in factories. A factory module with builder functions keeps generation logic in one place.
+Every test calls the factory; nobody duplicates Faker logic inline. When the data shape changes, you fix it once.***
+
+Seed for reproducibility. Mock/Fake data generators generate random data by default, so if a test fails in CI, it is not easy to reproduce locally, since the data that caused the failure is gone. The fix is to log the seed or the test data on every run and reuse it when needed
 
 ## Playwright handles multiple browsers out of the box; everything is in the config:
 
@@ -60,3 +69,5 @@ jest --shard=3/3
 > Each shard must stash its results before finishing, otherwise the merge job has nothing to collect.
 > Once all shards complete, the final job unstashes everything and combines it into a single report.
 > Without that stash/unstash cycle, we'll get parallel execution but no unified reports.
+
+
